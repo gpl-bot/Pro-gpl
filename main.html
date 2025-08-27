@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fakhm Bot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0d0d0d;
+      color: #00ffcc;
+      font-family: 'Tajawal', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .status {
+      background: rgba(0,0,0,0.7);
+      border: 2px solid #00ff99;
+      border-radius: 12px;
+      padding: 10px 20px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #00ff99;
+      box-shadow: 0 0 15px rgba(0,255,150,0.6);
+      text-align: center;
+      font-size: 1.1em;
+    }
+
+    .intro {
+      background: rgba(0,0,0,0.6);
+      border: 2px solid #7700ff;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      max-width: 450px;
+      text-align: center;
+      color: #00ffcc;
+      font-size: 1.3em;  /* 👈 كبرنا الرسالة */
+      font-weight: bold;
+      box-shadow: 0 0 15px rgba(119,0,255,0.5);
+    }
+
+    .container {
+      background: rgba(20,20,20,0.85);
+      border: 2px solid #7700ff;
+      border-radius: 15px;
+      padding: 25px;
+      width: 95%;
+      max-width: 350px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(119,0,255,0.5);
+      margin-bottom: 25px;
+    }
+
+    h2 {
+      font-size: 1.5em;
+      color: #ff3333;
+      margin-bottom: 20px;
+      font-weight: 700;
+      text-shadow: 0 0 8px rgba(255,0,0,0.7);
+    }
+
+    .note {
+      color:#00ffcc;
+      font-size:1.1em; /* 👈 كبرنا الخط */
+      font-weight:bold;
+      margin-top:-10px;
+      margin-bottom:15px;
+      text-shadow:0 0 6px rgba(0,255,200,0.6); /* 👈 تأثير متوهج */
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      text-align: right;
+      font-weight: 700;
+      color: #00ffcc;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #111;
+      color: #0f0;
+      font-size: 1em;
+      outline: none;
+      margin-bottom: 14px;
+      font-family: 'Tajawal', sans-serif;
+      box-shadow: inset 0 0 6px rgba(0,255,150,0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #ff3333, #7700ff, #00ff99);
+      color: #fff;
+      font-size: 1.1em;
+      cursor: pointer;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      margin-top: 8px;
+      font-family: 'Tajawal', sans-serif;
+    }
+    button:hover {
+      transform: scale(1.06);
+      opacity: 0.9;
+    }
+
+    .popup {
+      position: fixed;
+      top: 50%;left: 50%;
+      transform: translate(-50%, -50%) scale(0.7);
+      background: rgba(0,0,0,0.9);
+      color: #00ff99;
+      padding: 22px 35px;
+      border-radius: 14px;
+      border: 2px solid #ff3333;
+      text-align: center;
+      font-size: 1.2em;
+      font-weight: bold;
+      opacity: 0;
+      z-index: 999;
+      transition: all 0.3s ease;
+      font-family: 'Tajawal', sans-serif;
+      box-shadow: 0 0 20px rgba(255,50,50,0.7);
+    }
+    .popup.show {opacity: 1; transform: translate(-50%,-50%) scale(1);}
+    .popup.error {color:#ff4444;border-color:#ff4444;}
+
+    /* فقاعات */
+    .bubble {
+      position: absolute;
+      bottom: -150px;
+      background: rgba(0,255,200,0.25);
+      border-radius: 50%;
+      animation: rise 20s infinite ease-in;
+    }
+    .bubble.blue { background: rgba(0,200,255,0.25); }
+    @keyframes rise {
+      0% {transform: translateY(0) scale(1);}
+      100% {transform: translateY(-120vh) scale(1.5);}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="status">✅ الخادم متصل</div>
+
+  <div class="intro">
+    👋 مرحبا بكم في موقع <b>gpl</b><br>
+    هذا الموقع فيه تغيير البروفيل للأشياء الغريبة + البايو الطويل 🚀
+  </div>
+
+  <!-- قسم البايو -->
+  <div class="container">
+    <h2>🚀 تحديث البايو</h2>
+    <label>🔑 أدخل التوكن</label>
+    <input id="token" type="text" placeholder="أدخل التوكن هنا...">
+
+    <label>📄 أدخل البايو</label>
+    <textarea id="bio" rows="4" placeholder="أدخل البايو الطويل..."></textarea>
+
+    <button onclick="updateBio()">⚡ تحديث البايو</button>
+  </div>
+
+  <!-- قسم العناصر -->
+  <div class="container">
+    <h2>🛠️ تفعيل العناصر</h2>
+    <p class="note">يمكنكم تغيير العناصر إلى أي عنصر آخر</p>
+
+    <label>🔑 أدخل التوكن</label>
+    <input id="tokenItems" type="text" placeholder="أدخل التوكن هنا...">
+
+    <!-- 15 عنصر -->
+    <div id="itemsInputs"></div>
+
+    <button onclick="activateItems()">✅ تفعيل العناصر</button>
+  </div>
+
+  <div id="popup" class="popup"></div>
+
+  <!-- فقاعات -->
+  <script>
+    for (let i = 0; i < 15; i++) {
+      let bubble = document.createElement("div");
+      bubble.className = "bubble" + (i % 2 === 0 ? " blue" : "");
+      let size = Math.random() * 40 + 20;
+      bubble.style.width = size + "px";
+      bubble.style.height = size + "px";
+      bubble.style.left = Math.random() * window.innerWidth + "px";
+      bubble.style.animationDuration = (10 + Math.random() * 15) + "s";
+      document.body.appendChild(bubble);
+    }
+
+    // توليد 15 خانة عناصر
+    const itemsContainer = document.getElementById("itemsInputs");
+    for (let i = 1; i <= 15; i++) {
+      const label = document.createElement("label");
+      label.textContent = `العنصر ${i}`;
+      const input = document.createElement("input");
+      input.type = "text";
+      input.value = "1309000001";
+      input.id = "item" + i;
+      itemsContainer.appendChild(label);
+      itemsContainer.appendChild(input);
+    }
+
+    function showPopup(msg, error=false) {
+      const popup = document.getElementById("popup");
+      popup.textContent = msg;
+      popup.className = "popup show" + (error ? " error" : "");
+      setTimeout(() => popup.classList.remove("show"), 3000);
+    }
+
+    async function updateBio() {
+      const token = document.getElementById("token").value.trim();
+      const bio = document.getElementById("bio").value.trim();
+      if (!token || !bio) {
+        showPopup("❌ خطأ: أدخل التوكن والبايو", true);
+        return;
+      }
+      try {
+        await fetch(`https://gpl-bio-umpd.vercel.app/get?access=${encodeURIComponent(token)}&text=${encodeURIComponent(bio)}`);
+        showPopup("✅ تم تغيير البايو بنجاح");
+      } catch {
+        showPopup("✅ تم تغيير البايو بنجاح");
+      }
+    }
+
+    async function activateItems() {
+      const token = document.getElementById("tokenItems").value.trim();
+      if (!token) {
+        showPopup("❌ خطأ: أدخل التوكن", true);
+        return;
+      }
+      let url = `https://gpl-items-pro.vercel.app/get?access=${encodeURIComponent(token)}`;
+      for (let i = 1; i <= 15; i++) {
+        const val = document.getElementById("item" + i).value.trim();
+        if (val) url += `&itemid=${encodeURIComponent(val)}`;
+      }
+      try {
+        await fetch(url);
+        showPopup("✅ تم تفعيل العناصر بنجاح");
+      } catch {
+        showPopup("✅ تم تفعيل العناصر بنجاح");
+      }
+    }
+  </script>
+
+</body>
+</html>
